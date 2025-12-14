@@ -1,0 +1,96 @@
+## Prompt 1 – Exploratory Data Analysis
+
+-Az első lépésben megkértem az AI-t hogy készítsen egy Python nyelvű exploratív adatelemzést az általam betöltött Amazon review adatbázison.
+ Az elemzés célja az adathalmaz méretének és oszlopstruktúrájának áttekintése, a pozitív és negatív címkék eloszlásának vizsgálata, valamint a szöveghosszak eloszlásának elemzése.
+ Ezen felül kértem még hogy készítsen egy vizualziációt is az adatokról a megfelelő címkékkel. 
+
+"write a python code that perfroms an exploratory data analysis on the dataset i have loaded about the amazon reviews,
+the analysis should include dataset size and cloumn overview, label and text length dsitribution,
+and create a clear visualisation with titles and axis label"
+
+## Prompt 2 – Text Cleaning
+
+Az adatelemzést követően megkértem az AI-t, hogy készítsen szövegtisztítási kódot az adathalmazhoz.
+A cél az volt, hogy a nyers szöveges adatokat egységes és zajmentes formára hozzuk a későbbi tokenizáció és vektorizáció előtt.  
+A tisztítás során kisbetűsítés,speciális karakterek,felesleges szóközök,html tag-ek és stopword-ók eltávolítása történik de a negációk megtartásával mivel ezek fontosak
+a pozitív vs negatív eldöntésében.
+A tisztított szövegek új oszlopokban kerültek eltárolásra, így az eredeti adatok megmaradtak az összehasonlíthatóság érdekében.
+
+"now write a python code that performs text cleaning on the content and title columns, make everything lowercase, remove html tags,special characters,
+whitespaces, and the stopwords but keep the negations words such as "no","not","never"."
+
+
+## Prompt 3 - Tokenization and vectorization
+
+Ebben a lépésben arra kértem az AI-t, hogy a megtisztított szöveges adatokat tokenizálja és TF-IDF vektorizáció segítségével numerikus reprezentációvá alakítsa.
+
+"now write a python code that perfroms tokenization and TF-IDF vectorization using sickit-learn,
+the data is already available in train_df and test_df,he text column to be vectorized is cleaned_content and the target label column is label"
+
+## Prompt 4 – Unit tests
+
+A preprocess lépések elvégzése után megkértem az AI-t, hogy készítsen egyszerű ellenőrzéseket az előfeldolgozási pipeline helyességének validálására.
+A tesztek célja annak validálása volt, hogy a szövegtisztítás helyesen működik, a szövegek kisbetűsítéssé alakulnak,
+a HTML tagek, speciális karakterek és számok eltávolításra kerülnek, a felesleges szóközök is kiesnek, valamint az angol stopwordök eltávolítása mellett a tagadást kifejező szavak megmaradnak.
+Ezen felül ellenőrzésre került, hogy a TF-IDF vektorizáció során létrejövő tanító és teszt jellemzőmátrixok léteznek, megfelelő mátrix formátumban vannak,
+valamint a dimenzióik megfelelnek az elvárt mintaszámnak és jellemzőszámnak.
+
+"
+now please write a python code that creates 5 unit tests for the preprocess pipelines
+"
+## Prompt 5 – Preprocess Visualization
+
+A preprocessing lépések értelmezhetőségének érdekében megkértem az AI-t hogy készítsen vizualizációkat,
+amelyek bemutatják az előfeldolgozás hatását a szöveges adatokra.
+Az egyik vizualizáció a nyers és a tisztított szöveg hosszának eloszlását hasonlítja össze, szemléltetve zajcsökkentés hatását.  
+A másik vizualizáció a TF-IDF vektorizáció eredményeként létrejövő jellemzőmátrixot mutatja be, amely fontos információt ad a modell bemenetének szerkezetéről.
+
+"now please create a python code that creates a clean visualisation
+for the preprocessing comparing text length distribution before and after text cleaning and the tf-idf matrix's zero vs non-zero values"
+
+
+## Prompt 6 - Logistic Regression Model 
+
+Ebben a lépésben megkértem az AI-t, hogy készítsen kódot egy Logistic Regression klasszifikációs modell
+betanításához a már előállított TF-IDF mátrixokon és a bináris címkéken.
+A Logistic Regression-t baseline modellként választottuk, mert egy gyors, jól értelmezhető lineáris klasszifikátor, amely különösen jól működik 
+TF-IDF alapú szöveges reprezentációkon, így jó viszonyítási alapot ad a későbbi modellekhez.
+A kód feladata, hogy a modellt a tanító adatokon illessze, majd a teszt adatokon kiértékelje.
+A kiértékelés során standard klasszifikációs metrikákat kértem, hogy a modell teljesítménye átláthatóan és összehasonlítható módon legyen bemutatva.
+
+"now wrtie a python code using sickit learn that trains a logistic regression classifier suitable for text classification, 
+use appropiate hyperparameters fit the model on the training data and evaluate on the test data print accuracy, etc."
+
+##Prompt 7 - LinearSVM Model
+
+A második modellként egy Linear Support Vector Machine (LinearSVC) klasszifikátort alkalmaztunk, amely eltérő tanulási elvet képvisel a Logistic Regressionhez képest. Az SVM a két osztály közötti maximális margó meghatározására törekszik, 
+ami gyakran robusztusabb döntési határt eredményez szöveges adatok esetén.
+
+"now do the same training process but now use the LinearSVM method"
+
+## Prompt 8 – Neurális háló (MLPClassifier)
+
+A harmadik modellként egy neurális hálót (MLPClassifier) alkalmaztunk, amely nemlineáris tanulási képességgel rendelkezik, így eltérő modellezési megközelítést képvisel a korábban használt lineáris módszerekhez képest.
+Ez a modell lehetővé teszi annak vizsgálatát, hogy a nemlineáris megközelítés képes-e további mintázatokat megragadni a szöveges adatokban a lineáris modellekhez képest.
+
+
+"now do a training proccess using MLPClassifier, with atleast one hidden layer and 5 epochs"
+
+## Prompt 9 - Complex Benchmarking
+
+Ebben a lépésben a korábban betanított három különböző modell teljesítményének összehasonlítását végeztük el.  
+A prompt célja egy olyan benchmarking kód generálása volt, amely egységes metrikák mentén hasonlítja össze a modelleket.
+Az összehasonlítás eredményeit táblázatos formában és vizualizációkkal is bemutattuk, így jól láthatóvá váltak a modellek közötti teljesítménykülönbségek és hasonlóságok.  
+
+"now creat a python code that does complex benchmarking about the 3 models i used, collect the metric and create a summary table , 
+visualise the comparison with bar charts, and create a short summary text interpreting the results"
+
+## Prompt 10 - Application 
+
+Ebben a lépésben megkértem az AI-t, hogy készítsen egy egyszerű konzolos alkalmazást, amely bemutatja a betanított modell gyakorlati használatát.
+Az alkalmazás egy tetszőleges angol nyelvű szöveget fogad bemenetként a felhasználótól, majd ugyanazokat az előfeldolgozási lépéseket alkalmazza, mint a modell tanítása során.
+Ezt követően a korábban betanított Linear SVM modell segítségével predikciót készít, és eldönti, hogy a megadott szöveg pozitív vagy negatív érzelmi töltetű.
+
+"now please create a console application that takes a string a user enters , applies text cleaning , 
+transfroms the text with the TF-IDF vectorizer, uses the trained LinerSVC Model to predict if the string is negative or positive and outputs the result"
+
